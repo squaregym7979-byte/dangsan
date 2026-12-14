@@ -876,6 +876,29 @@
   .tr-name a.tr-name-link:hover,.tr-name a.tr-name-link:focus-visible{color:var(--gold);border-bottom-color:#FCD34D;}
   .tr-name .tr-name-go{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--gold);}
   .tr-sum{margin:8px 0 0;font-size:12.8px;color:#334155;line-height:1.6;}
+  /* ── 트레이너 카드: 네이버 블로그 후기·리뷰 근거 (2026-12-15 복원) ── */
+  .tr-blogs{margin:0 0 12px;padding:10px 11px 9px;border:1px solid #FDE68A;border-radius:11px;background:#FFFDF8;}
+  .tr-blogs-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 7px;}
+  .tr-blogs-hd b{font-size:10.5px;font-weight:800;letter-spacing:.03em;color:#B45309;}
+  .tr-blogs-hd em{font-style:normal;font-size:9.5px;font-weight:800;color:#94A3B8;letter-spacing:.02em;}
+  .tr-blogs-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;}
+  .tr-blogs-list li{margin:0;}
+  .tr-blogs-list a{
+    display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:9px;
+    padding:7px 8px 6px;color:var(--ink);transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease;
+  }
+  .tr-blogs-list a:hover,.tr-blogs-list a:focus-visible{border-color:var(--gold-pale);box-shadow:0 8px 18px -14px rgba(15,23,42,.55);transform:translateY(-1px);}
+  .trb-tag{
+    display:inline-block;font-size:9px;font-weight:800;color:#92400E;background:#FEF3C7;
+    border:1px solid #FDE68A;border-radius:5px;padding:1px 5px;margin-right:5px;vertical-align:1px;letter-spacing:-.01em;
+  }
+  .trb-title{font-size:11.5px;font-weight:800;color:#1E293B;line-height:1.45;letter-spacing:-.02em;}
+  .trb-go{font-size:10px;font-weight:800;color:var(--gold);margin-left:4px;}
+  .trb-tag.is-trainer{color:#1E40AF;background:#EFF6FF;border-color:#BFDBFE;}
+  .trb-tag.is-profile{color:#475569;background:#F1F5F9;border-color:#E2E8F0;}
+  .trb-sum{display:block;margin-top:3px;font-size:10.8px;font-weight:500;color:#475569;line-height:1.5;}
+  .trb-meta{display:block;margin-top:3px;font-size:9.3px;font-weight:700;color:#94A3B8;}
+  .tr-blogs-note{margin:6px 0 0;font-size:9.5px;line-height:1.5;color:#94A3B8;}
 
   .poster-modal{
     position:fixed;inset:0;z-index:999;display:none;align-items:center;justify-content:center;
@@ -1287,6 +1310,13 @@
             <span class="tr-goal">재활 · 통증</span>
             <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=ds8r2k91" aria-label="리오 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('ds_rio')">리오 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             <p class="tr-sum">오십견 · 어깨충돌증후군 · 허리디스크 재활 및 체형 개선</p>
+            <div class="tr-blogs" aria-label="리오 트레이너 네이버 블로그 후기·소식 2건">
+              <div class="tr-blogs-hd"><b>📝 네이버 블로그 후기·소식</b><em>2건 · 원문 보기</em></div>
+              <ul class="tr-blogs-list">
+                <li><a href="https://blog.naver.com/squaregym2/223672339612" target="_blank" rel="noopener noreferrer" aria-label="회원 후기 [당산역PT/RIO매니저님] 박*희 회원님 BEFORE &amp; AFTER 후기 / 바디프로필 촬영 (새 창에서 원문 열기)"><span class="trb-tag is-review">회원 후기</span><span class="trb-title">[당산역PT/RIO매니저님] 박*희 회원님 BEFORE &amp; AFTER 후기 / 바디프로필 촬영</span><span class="trb-go" aria-hidden="true">↗</span><span class="trb-sum">잘못된 PT로 부상을 겪어 PT를 불신하던 회원이 리오 트레이너와 3개월 식단·운동 후 바디프로필을 찍고, 만성 손목·어깨 통증도 덜었다는 후기</span><span class="trb-meta">2024.11.25 · 공식 블로그</span></a></li>
+                <li><a href="https://blog.naver.com/squaregym2/223920590159" target="_blank" rel="noopener noreferrer" aria-label="프로필 ★ SQUAREGYM / 당산 ★ 리오(RIO) (새 창에서 원문 열기)"><span class="trb-tag is-profile">프로필</span><span class="trb-title">★ SQUAREGYM / 당산 ★ 리오(RIO)</span><span class="trb-go" aria-hidden="true">↗</span><span class="trb-sum">오십견·어깨충돌·허리디스크 재활과 체형 불균형 케어를 앞세운 리오 트레이너 공식 프로필 카드</span><span class="trb-meta">2025.7.3 · 공식 블로그</span></a></li>
+              </ul>
+            </div>
           </div>
         </article>
         <article class="tr-card" id="trainer-allen">
@@ -1294,6 +1324,14 @@
             <span class="tr-goal">체형교정</span>
             <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=ds4a9m17" aria-label="앨런 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('ds_allen')">앨런 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             <p class="tr-sum">올바른 움직임 기반 통증 개선 · 체지방 감량 · 바디프로필</p>
+            <div class="tr-blogs" aria-label="앨런 트레이너 네이버 블로그 후기·소식 3건">
+              <div class="tr-blogs-hd"><b>📝 네이버 블로그 후기·소식</b><em>3건 · 원문 보기</em></div>
+              <ul class="tr-blogs-list">
+                <li><a href="https://m.place.naver.com/place/34363115/review/ugc" target="_blank" rel="noopener noreferrer" aria-label="후기 모음 스퀘어짐 당산점 네이버 블로그 후기 모음 (새 창에서 원문 열기)"><span class="trb-tag is-review">후기 모음</span><span class="trb-title">스퀘어짐 당산점 네이버 블로그 후기 모음</span><span class="trb-go" aria-hidden="true">↗</span><span class="trb-sum">회원이 직접 쓴 PT·시설 블로그 후기 전체 목록(496건, 2026.12.12 기준) — 앨런 트레이너 지정 후기는 상담 시 매칭</span><span class="trb-meta">2026.12.12 기준 · 네이버 플레이스</span></a></li>
+                <li><a href="https://blog.naver.com/squaregym2/223793526696" target="_blank" rel="noopener noreferrer" aria-label="트레이너 글 [당산역PT/앨런 팀장] 신규머신 2편: 등 운동 / 플레이트로드 풀다운 운동방법 (새 창에서 원문 열기)"><span class="trb-tag is-trainer">트레이너 글</span><span class="trb-title">[당산역PT/앨런 팀장] 신규머신 2편: 등 운동 / 플레이트로드 풀다운 운동방법</span><span class="trb-go" aria-hidden="true">↗</span><span class="trb-sum">앨런 트레이너가 직접 잡아준 플레이트로드 풀다운 자세와 그립별 자극 포인트, 세트·횟수 가이드</span><span class="trb-meta">2025.3.12 · 공식 블로그</span></a></li>
+                <li><a href="https://blog.naver.com/squaregym2/223920594111" target="_blank" rel="noopener noreferrer" aria-label="프로필 ★ SQUAREGYM / 당산 ★ 앨런(ALLEN) (새 창에서 원문 열기)"><span class="trb-tag is-profile">프로필</span><span class="trb-title">★ SQUAREGYM / 당산 ★ 앨런(ALLEN)</span><span class="trb-go" aria-hidden="true">↗</span><span class="trb-sum">전 신라호텔 트레이너·1급 생활스포츠지도사·NASM 초청 이력이 담긴 앨런 트레이너 공식 프로필 카드</span><span class="trb-meta">2025.7.3 · 공식 블로그</span></a></li>
+              </ul>
+            </div>
           </div>
         </article>
         <article class="tr-card" id="trainer-dean">
@@ -1301,6 +1339,13 @@
             <span class="tr-goal">다이어트 · 식단</span>
             <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=ds7d3p52" aria-label="딘 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('ds_dean')">딘 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             <p class="tr-sum">소통 중심의 여성 다이어트 · 바디라인 · 통증 없는 재활 케어</p>
+            <div class="tr-blogs" aria-label="딘 트레이너 네이버 블로그 후기·소식 2건">
+              <div class="tr-blogs-hd"><b>📝 네이버 블로그 후기·소식</b><em>2건 · 원문 보기</em></div>
+              <ul class="tr-blogs-list">
+                <li><a href="https://m.place.naver.com/place/34363115/review/ugc" target="_blank" rel="noopener noreferrer" aria-label="후기 모음 스퀘어짐 당산점 네이버 블로그 후기 모음 (새 창에서 원문 열기)"><span class="trb-tag is-review">후기 모음</span><span class="trb-title">스퀘어짐 당산점 네이버 블로그 후기 모음</span><span class="trb-go" aria-hidden="true">↗</span><span class="trb-sum">회원이 직접 쓴 PT·시설 블로그 후기 전체 목록(496건, 2026.12.12 기준) — 딘 트레이너 지정 후기는 상담 시 매칭</span><span class="trb-meta">2026.12.12 기준 · 네이버 플레이스</span></a></li>
+                <li><a href="https://blog.naver.com/squaregym2/224205578306" target="_blank" rel="noopener noreferrer" aria-label="프로필 ★SQUAREGYM/당산★ 딘(Dean) (새 창에서 원문 열기)"><span class="trb-tag is-profile">프로필</span><span class="trb-title">★SQUAREGYM/당산★ 딘(Dean)</span><span class="trb-go" aria-hidden="true">↗</span><span class="trb-sum">여성 다이어트·바디라인과 글라스톤 근막·재활 케어를 앞세운 딘 트레이너 공식 프로필 카드</span><span class="trb-meta">2026.3.5 · 공식 블로그</span></a></li>
+              </ul>
+            </div>
           </div>
         </article>
         <article class="tr-card" id="trainer-mark">
@@ -1308,6 +1353,13 @@
             <span class="tr-goal">근력 · 바디프로필</span>
             <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=ds2m6q84" aria-label="마크 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('ds_mark')">마크 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             <p class="tr-sum">1부터 10까지 쉽고 섬세하게 잡아주는 바른 움직임과 근력 향상</p>
+            <div class="tr-blogs" aria-label="마크 트레이너 네이버 블로그 후기·소식 2건">
+              <div class="tr-blogs-hd"><b>📝 네이버 블로그 후기·소식</b><em>2건 · 원문 보기</em></div>
+              <ul class="tr-blogs-list">
+                <li><a href="https://m.place.naver.com/place/34363115/review/ugc" target="_blank" rel="noopener noreferrer" aria-label="후기 모음 스퀘어짐 당산점 네이버 블로그 후기 모음 (새 창에서 원문 열기)"><span class="trb-tag is-review">후기 모음</span><span class="trb-title">스퀘어짐 당산점 네이버 블로그 후기 모음</span><span class="trb-go" aria-hidden="true">↗</span><span class="trb-sum">회원이 직접 쓴 PT·시설 블로그 후기 전체 목록(496건, 2026.12.12 기준) — 마크 트레이너 지정 후기는 상담 시 매칭</span><span class="trb-meta">2026.12.12 기준 · 네이버 플레이스</span></a></li>
+                <li><a href="https://blog.naver.com/squaregym2/223920615966" target="_blank" rel="noopener noreferrer" aria-label="프로필 ★SQUAREGYM/당산★ 마크(Mark) (새 창에서 원문 열기)"><span class="trb-tag is-profile">프로필</span><span class="trb-title">★SQUAREGYM/당산★ 마크(Mark)</span><span class="trb-go" aria-hidden="true">↗</span><span class="trb-sum">기초 움직임·체형교정과 타깃 자극점 코칭, 바디프로필 포징을 앞세운 마크 트레이너 공식 프로필 카드</span><span class="trb-meta">2025.7.3 · 공식 블로그</span></a></li>
+              </ul>
+            </div>
           </div>
         </article>
         <article class="tr-card" id="trainer-ho">
@@ -1315,6 +1367,14 @@
             <span class="tr-goal">체형교정</span>
             <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=ds9h1w63" aria-label="호 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('ds_ho')">호 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             <p class="tr-sum">정확한 체형 평가와 근본 원인 설명으로 만드는 건강한 일상</p>
+            <div class="tr-blogs" aria-label="호 트레이너 네이버 블로그 후기·소식 3건">
+              <div class="tr-blogs-hd"><b>📝 네이버 블로그 후기·소식</b><em>3건 · 원문 보기</em></div>
+              <ul class="tr-blogs-list">
+                <li><a href="https://blog.naver.com/lsh910326/224511623459" target="_blank" rel="noopener noreferrer" aria-label="회원 후기 당산역피티 추천, 같은 운동을 해도 결과가 다른 이유 (실제 회원 후기) (새 창에서 원문 열기)"><span class="trb-tag is-review">회원 후기</span><span class="trb-title">당산역피티 추천, 같은 운동을 해도 결과가 다른 이유 (실제 회원 후기)</span><span class="trb-go" aria-hidden="true">↗</span><span class="trb-sum">PT를 여러 번 받아본 회원이 운동 원리와 자극 위치 설명이 이해하기 쉬웠다는 취지로 남긴 후기</span><span class="trb-meta">2026.12.10 · 호 트레이너 블로그</span></a></li>
+                <li><a href="https://blog.naver.com/lsh910326/224501859113" target="_blank" rel="noopener noreferrer" aria-label="회원 변화 당산역PT, 운동을 시작하기 전 내 몸의 균형부터 확인해야 하는 이유 (새 창에서 원문 열기)"><span class="trb-tag is-review">회원 변화</span><span class="trb-title">당산역PT, 운동을 시작하기 전 내 몸의 균형부터 확인해야 하는 이유</span><span class="trb-go" aria-hidden="true">↗</span><span class="trb-sum">어깨 높이·머리 위치·체간 비대칭이 정돈된 두 회원의 비포·애프터 사례와 움직임 평가 설명</span><span class="trb-meta">2026.12.2 · 호 트레이너 블로그</span></a></li>
+                <li><a href="https://blog.naver.com/lsh910326/224488754632" target="_blank" rel="noopener noreferrer" aria-label="트레이너 글 [당산역PT/당산역피티] 운동을 시작하기 전 꼭 알아야 할 것들 (새 창에서 원문 열기)"><span class="trb-tag is-trainer">트레이너 글</span><span class="trb-title">[당산역PT/당산역피티] 운동을 시작하기 전 꼭 알아야 할 것들</span><span class="trb-go" aria-hidden="true">↗</span><span class="trb-sum">호 트레이너가 밝힌 PT 선택 기준 — 현재 체력·움직임에 맞는 운동, 스스로 익히는 과정, 일상 습관</span><span class="trb-meta">2026.11.23 · 호 트레이너 블로그</span></a></li>
+              </ul>
+            </div>
           </div>
         </article>
         <article class="tr-card" id="trainer-jin">
@@ -1322,6 +1382,12 @@
             <span class="tr-goal">다이어트 · 식단</span>
             <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=ds5j8v40" aria-label="진 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('ds_jin')">진 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             <p class="tr-sum">변화가 시작되면 운동은 습관이 됩니다 — 입문자 완주 밀착 케어</p>
+            <div class="tr-blogs" aria-label="진 트레이너 네이버 블로그 후기·소식 1건">
+              <div class="tr-blogs-hd"><b>📝 네이버 블로그 후기·소식</b><em>1건 · 원문 보기</em></div>
+              <ul class="tr-blogs-list">
+                <li><a href="https://blog.naver.com/squaregym2/224182829647" target="_blank" rel="noopener noreferrer" aria-label="프로필 ★SQUAREGYM/당산★ 진(Jin) (새 창에서 원문 열기)"><span class="trb-tag is-profile">프로필</span><span class="trb-title">★SQUAREGYM/당산★ 진(Jin)</span><span class="trb-go" aria-hidden="true">↗</span><span class="trb-sum">입문자 운동 습관 형성과 식단·생활루틴 밀착 케어를 앞세운 진 트레이너 공식 프로필 카드</span><span class="trb-meta">2026.2.13 · 공식 블로그</span></a></li>
+              </ul>
+            </div>
           </div>
         </article></div>
 
