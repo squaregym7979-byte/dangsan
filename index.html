@@ -863,55 +863,19 @@
   .brand-btn.insta:hover{filter:brightness(1.07);}
 
   /* ── 전문 트레이너 프로필 카드 & 원본 포스터 라이트박스 팝업 ── */
-  .tr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .tr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
   .tr-card{
     background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;
     box-shadow:var(--shadow);display:flex;flex-direction:column;
   }
-  .tr-body{padding:16px 16px 15px;display:flex;flex-direction:column;flex:1 1 auto;}
-  .tr-role{display:block;font-size:9.5px;font-weight:800;letter-spacing:.16em;color:var(--gold);}
+  .tr-body{position:relative;padding:16px 16px 15px;display:flex;flex-direction:column;flex:1 1 auto;}
+  .tr-goal{position:absolute;top:14px;right:14px;font-size:10px;font-weight:800;letter-spacing:.01em;color:#92400E;background:#FEF3C7;border:1px solid #FDE68A;border-radius:999px;padding:3px 9px;line-height:1.3;white-space:nowrap;}
   .tr-name{margin:3px 0 0;font-size:18px;font-weight:800;letter-spacing:-.03em;color:var(--ink);}
   /* 트레이너 이름 → 개인 명함(card.html) 링크 */
   .tr-name a.tr-name-link{display:inline-flex;align-items:center;gap:5px;color:inherit;text-decoration:none;cursor:pointer;border-bottom:1px solid transparent;}
   .tr-name a.tr-name-link:hover,.tr-name a.tr-name-link:focus-visible{color:var(--gold);border-bottom-color:#FCD34D;}
   .tr-name .tr-name-go{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--gold);}
   .tr-sum{margin:8px 0 0;font-size:12.8px;color:#334155;line-height:1.6;}
-  .tr-card-link{margin-top:auto;padding-top:12px;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:#B45309;text-decoration:none;}
-  .tr-card-link:hover,.tr-card-link:focus-visible{color:var(--gold);text-decoration:underline;}
-  .tr-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;}
-  .tr-tag{
-    font-size:11px;font-weight:700;color:#92400E;background:#FEF3C7;
-    border:1px solid #FDE68A;padding:3px 8px;border-radius:6px;line-height:1.3;
-  }
-
-  /* ── 목적별 트레이너 매칭 ── */
-  .purpose-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
-  .purpose-card{
-    background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px 13px;
-    box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;
-  }
-  .purpose-key{
-    align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.02em;color:#92400E;
-    background:#FEF3C7;border:1px solid #FDE68A;border-radius:999px;padding:3px 10px;
-  }
-  .purpose-who{list-style:none;margin:0;padding:0;display:grid;gap:5px;}
-  .purpose-who li{font-size:11.6px;color:#334155;line-height:1.55;}
-  .purpose-who b{font-weight:800;color:var(--ink);}
-  .purpose-who b a{text-decoration:none;color:var(--ink);border-bottom:1px solid #FCD34D;}
-  .purpose-who b a:hover{color:var(--gold);}
-  .purpose-evi{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);display:grid;gap:3px;}
-  .purpose-evi span{font-size:9.5px;font-weight:800;letter-spacing:.04em;color:#94A3B8;}
-  .purpose-evi a{font-size:11px;font-weight:700;color:#B45309;text-decoration:none;line-height:1.45;}
-  .purpose-evi a:hover{text-decoration:underline;}
-  .tr-fit{margin:9px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px;}
-  .tr-fit-lb{font-size:9.5px;font-weight:800;letter-spacing:.06em;color:#94A3B8;margin-right:2px;}
-  .tr-fit a{
-    font-size:10.5px;font-weight:800;color:#B45309;text-decoration:none;
-    background:#FFF7ED;border:1px solid #FED7AA;border-radius:6px;padding:2px 7px;line-height:1.4;
-  }
-  .tr-fit a:hover{background:#FFEDD5;}
-  @media (max-width:1024px){ .purpose-grid{grid-template-columns:repeat(2,1fr);} }
-  @media (max-width:680px){ .purpose-grid{grid-template-columns:1fr;} }
 
   .poster-modal{
     position:fixed;inset:0;z-index:999;display:none;align-items:center;justify-content:center;
@@ -1022,24 +986,34 @@
 
   <style id="sg-reviews-style">
     .sg-rev-head { margin-bottom: 18px; }
-    /* 후기 필터: 목적·기간·트레이너 선택 박스(select) 3개를 라벨과 함께 한 줄에 배치 (320px에서도 가로 넘침 없음) */
-    .sg-rev-filters { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; margin-bottom: 10px; }
-    .sg-fld { display: flex; align-items: center; gap: 4px; flex: 1 1 0; min-width: 0; }
-    .sg-fld .sg-lb { flex: 0 0 auto; font-size: 10px; font-weight: 800; letter-spacing: .02em; color: #94A3B8; white-space: nowrap; }
-    .sg-sel {
-      flex: 1 1 auto; min-width: 0; width: 100%;
-      padding: 7px 18px 7px 8px; border: 1px solid #CBD5E1; border-radius: 9px; background-color: #fff;
-      font-family: inherit; font-size: 11.5px; font-weight: 700; color: #334155; line-height: 1.25;
-      text-overflow: ellipsis; cursor: pointer;
-      -webkit-appearance: none; -moz-appearance: none; appearance: none;
-      background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%2364748B' d='M0 0h10L5 6z'/%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: right 6px center; background-size: 9px 5px;
+    /* 후기 필터: PC는 알약(pill) 버튼, 모바일은 선택 박스(select) — 두 UI가 같은 상태를 공유합니다 */
+    .sg-rev-filters { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .sg-fgrp { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .sg-fgrp .sg-lb { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; letter-spacing: .02em; color: #94A3B8; white-space: nowrap; }
+    .sg-pills { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+    .sg-pill { padding: 5px 11px; border-radius: 999px; border: 1px solid #CBD5E1; background: #fff; font-family: inherit; font-size: 11.5px; font-weight: 700; color: #475569; line-height: 1.35; white-space: nowrap; cursor: pointer; }
+    .sg-pill:hover { border-color: #94A3B8; color: #0F172A; }
+    .sg-pill.is-on { background: #0F172A; border-color: #0F172A; color: #fff; }
+    .sg-pill:focus-visible { outline: 2px solid #0F172A; outline-offset: 1px; }
+    .sg-sel { display: none; }
+    @media (max-width: 1024px) {
+      .sg-rev-filters { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 6px; }
+      .sg-fgrp { flex: 1 1 0; gap: 4px; }
+      .sg-pills { display: none; }
+      .sg-sel {
+        display: block; flex: 1 1 auto; min-width: 0; width: 100%;
+        padding: 7px 18px 7px 8px; border: 1px solid #CBD5E1; border-radius: 9px; background-color: #fff;
+        font-family: inherit; font-size: 11.5px; font-weight: 700; color: #334155; line-height: 1.25;
+        text-overflow: ellipsis; cursor: pointer;
+        -webkit-appearance: none; -moz-appearance: none; appearance: none;
+        background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%2364748B' d='M0 0h10L5 6z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat; background-position: right 6px center; background-size: 9px 5px;
+      }
     }
-    .sg-sel:focus-visible { outline: 2px solid #0F172A; outline-offset: 1px; }
     @media (max-width: 359px) {
       .sg-rev-filters { gap: 4px; }
-      .sg-fld { gap: 3px; }
-      .sg-fld .sg-lb { font-size: 9px; letter-spacing: 0; }
+      .sg-fgrp { gap: 3px; }
+      .sg-fgrp .sg-lb { font-size: 9px; letter-spacing: 0; }
       .sg-sel { padding: 6px 14px 6px 6px; font-size: 11px; background-position: right 4px center; background-size: 8px 5px; }
     }
     .sg-fbtn { padding: 6px 12px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; font-size: 12px; font-weight: 700; color: #475569; cursor: pointer; white-space: nowrap; flex: 0 0 auto; }
@@ -1308,132 +1282,47 @@
         <p class="sec-sub">직급 구분 없이 1:1 전담 코칭을 진행합니다. 트레이너 이름을 누르면 상세 프로필 사진과 예약이 담긴 개인 명함이 열립니다.</p>
       </div>
 
-            <h3 class="sub-head" id="purpose-title">목적별 트레이너 매칭<small>재활 · 체형교정 · 다이어트 · 근력·바디프로필 · 필라테스·여성 전용 — 실제 자격과 확인된 블로그 후기로 연결했습니다. 키워드를 누르면 해당 트레이너 카드로 이동합니다.</small></h3>
-      <div class="purpose-grid" aria-labelledby="purpose-title">
-        <article class="purpose-card" id="purpose-rehab">
-          <span class="purpose-key">재활 · 통증</span>
-          <ul class="purpose-who">
-            <li><b><a href="#trainer-rio">리오</a></b> — NASM-CPT · 스포츠재활치료사(처방사) · 오십견·어깨충돌·허리디스크 재활</li>
-            <li><b><a href="#trainer-ho">호</a></b> — 운동처방재활학과 졸업 · SFMA 움직임 평가 · 스포츠재활 트레이닝 1급</li>
-            <li><b><a href="#trainer-dean">딘</a></b> — 재활 트레이닝 전문가 Lv.1 · 글라스톤 근막·근육 케어</li>
-          </ul>
-          <div class="purpose-evi"><span>후기 근거</span>
-            <a href="https://blog.naver.com/squaregym2/223672339612" target="_blank" rel="noopener noreferrer">회원 후기 · 만성 손목·어깨 통증 완화 + 바디프로필 ↗</a>
-            <a href="https://blog.naver.com/lsh910326/224501859113" target="_blank" rel="noopener noreferrer">회원 변화 · 어깨·체간 비대칭 정돈 사례 ↗</a>
-          </div>
-        </article>
-        <article class="purpose-card" id="purpose-posture">
-          <span class="purpose-key">체형교정</span>
-          <ul class="purpose-who">
-            <li><b><a href="#trainer-ho">호</a></b> — SFMA 체형·움직임 평가 · 스포츠 테이핑 1급</li>
-            <li><b><a href="#trainer-mark">마크</a></b> — 체형교정·근막이완 전문 과정 · EFG 기능성 웨이트</li>
-            <li><b><a href="#trainer-allen">앨런</a></b> — 체형관리사 1급 · 자세불균형·근골격계질환 이수</li>
-          </ul>
-          <div class="purpose-evi"><span>후기 근거</span>
-            <a href="https://blog.naver.com/lsh910326/224501859113" target="_blank" rel="noopener noreferrer">회원 변화 · 자세 정렬 비포·애프터 ↗</a>
-          </div>
-        </article>
-        <article class="purpose-card" id="purpose-diet">
-          <span class="purpose-key">다이어트 · 식단</span>
-          <ul class="purpose-who">
-            <li><b><a href="#trainer-dean">딘</a></b> — 여성 다이어트·바디라인 · 글라스톤 근막 케어</li>
-            <li><b><a href="#trainer-jin">진</a></b> — 스포츠영양 및 실생활 식단관리 코칭 · 체형관리사 1급</li>
-            <li><b><a href="#trainer-allen">앨런</a></b> — 체지방 감량 · 다이어트·바디프로필 지도</li>
-          </ul>
-          <div class="purpose-evi"><span>후기 근거</span>
-            <a href="https://blog.naver.com/squaregym2/224182829647" target="_blank" rel="noopener noreferrer">프로필 · 진 트레이너 식단 코칭 소개 ↗</a>
-          </div>
-        </article>
-        <article class="purpose-card" id="purpose-strength">
-          <span class="purpose-key">근력 · 바디프로필</span>
-          <ul class="purpose-who">
-            <li><b><a href="#trainer-ho">호</a></b> — AKF 국제케틀벨 Level 1·2·3 · 초보~상급 근력</li>
-            <li><b><a href="#trainer-mark">마크</a></b> — WNGP 클래식 피지크 오픈 4위 · 바디프로필 포징</li>
-            <li><b><a href="#trainer-rio">리오</a></b> — NABBA Korea 입상 · Superfit Classic 피지크 Top 2%</li>
-            <li><b><a href="#trainer-allen">앨런</a></b> — 1급 생활스포츠지도사 · 전 신라호텔 트레이너</li>
-          </ul>
-          <div class="purpose-evi"><span>후기 근거</span>
-            <a href="https://blog.naver.com/squaregym2/223672339612" target="_blank" rel="noopener noreferrer">회원 후기 · 바디프로필 촬영 후기 ↗</a>
-            <a href="https://blog.naver.com/squaregym2/223793526696" target="_blank" rel="noopener noreferrer">트레이너 글 · 등·광배 운동 가이드 ↗</a>
-          </div>
-        </article>
-        <article class="purpose-card" id="purpose-women">
-          <span class="purpose-key">필라테스 · 여성</span>
-          <ul class="purpose-who">
-            <li><b><a href="#trainer-allen">앨런</a></b> — 국제재활필라테스 강사과정 이수 · 체형관리사 1급</li>
-            <li><b><a href="#trainer-dean">딘</a></b> — 여성 다이어트·바디라인 중심</li>
-            <li><b>시설</b> — 여성 전용 파우더룸 · 프라이빗 화장대 완비</li>
-          </ul>
-          <div class="purpose-evi"><span>후기 근거</span>
-            <a href="https://m.place.naver.com/place/34363115/review/visitor" target="_blank" rel="noopener noreferrer">방문자 리뷰 · 재활·상담 후기 전체 보기 ↗</a>
-          </div>
-        </article>
-      </div>
-<div class="tr-grid">
+      <div class="tr-grid">
         <article class="tr-card" id="trainer-rio">
           <div class="tr-body">
-            <div class="tr-top">
-              <span class="tr-role">트레이너</span>
-              <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=ds8r2k91" aria-label="리오 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('ds_rio')">리오 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
-            </div>
-            <div class="tr-tags"><span class="tr-tag">오십견·어깨충돌·허리디스크 재활</span><span class="tr-tag">체형 불균형 케어</span><span class="tr-tag">NASM-CPT</span></div>
+            <span class="tr-goal">재활 · 통증</span>
+            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=ds8r2k91" aria-label="리오 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('ds_rio')">리오 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             <p class="tr-sum">오십견 · 어깨충돌증후군 · 허리디스크 재활 및 체형 개선</p>
-            <a class="tr-card-link" href="../card.html?slug=ds8r2k91" onclick="if(window.sgTC)sgTC('ds_rio')">개인 명함 · 사진·경력·예약 <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article>
         <article class="tr-card" id="trainer-allen">
           <div class="tr-body">
-            <div class="tr-top">
-              <span class="tr-role">트레이너</span>
-              <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=ds4a9m17" aria-label="앨런 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('ds_allen')">앨런 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
-            </div>
-            <div class="tr-tags"><span class="tr-tag">통증 원인 개선</span><span class="tr-tag">다이어트·바디프로필</span><span class="tr-tag">전 신라호텔 트레이너</span></div>
+            <span class="tr-goal">체형교정</span>
+            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=ds4a9m17" aria-label="앨런 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('ds_allen')">앨런 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             <p class="tr-sum">올바른 움직임 기반 통증 개선 · 체지방 감량 · 바디프로필</p>
-            <a class="tr-card-link" href="../card.html?slug=ds4a9m17" onclick="if(window.sgTC)sgTC('ds_allen')">개인 명함 · 사진·경력·예약 <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article>
         <article class="tr-card" id="trainer-dean">
           <div class="tr-body">
-            <div class="tr-top">
-              <span class="tr-role">트레이너</span>
-              <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=ds7d3p52" aria-label="딘 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('ds_dean')">딘 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
-            </div>
-            <div class="tr-tags"><span class="tr-tag">여성 다이어트·바디라인</span><span class="tr-tag">글라스톤 근막·재활</span><span class="tr-tag">실생활 식단</span></div>
+            <span class="tr-goal">다이어트 · 식단</span>
+            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=ds7d3p52" aria-label="딘 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('ds_dean')">딘 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             <p class="tr-sum">소통 중심의 여성 다이어트 · 바디라인 · 통증 없는 재활 케어</p>
-            <a class="tr-card-link" href="../card.html?slug=ds7d3p52" onclick="if(window.sgTC)sgTC('ds_dean')">개인 명함 · 사진·경력·예약 <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article>
         <article class="tr-card" id="trainer-mark">
           <div class="tr-body">
-            <div class="tr-top">
-              <span class="tr-role">트레이너</span>
-              <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=ds2m6q84" aria-label="마크 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('ds_mark')">마크 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
-            </div>
-            <div class="tr-tags"><span class="tr-tag">기초 움직임·체형교정</span><span class="tr-tag">타깃 자극점 코칭</span><span class="tr-tag">바디프로필·포징</span></div>
+            <span class="tr-goal">근력 · 바디프로필</span>
+            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=ds2m6q84" aria-label="마크 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('ds_mark')">마크 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             <p class="tr-sum">1부터 10까지 쉽고 섬세하게 잡아주는 바른 움직임과 근력 향상</p>
-            <a class="tr-card-link" href="../card.html?slug=ds2m6q84" onclick="if(window.sgTC)sgTC('ds_mark')">개인 명함 · 사진·경력·예약 <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article>
         <article class="tr-card" id="trainer-ho">
           <div class="tr-body">
-            <div class="tr-top">
-              <span class="tr-role">트레이너</span>
-              <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=ds9h1w63" aria-label="호 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('ds_ho')">호 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
-            </div>
-            <div class="tr-tags"><span class="tr-tag">운동처방재활학과 전공</span><span class="tr-tag">SFMA 정밀 체형평가</span><span class="tr-tag">초보~상급 근력</span></div>
+            <span class="tr-goal">체형교정</span>
+            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=ds9h1w63" aria-label="호 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('ds_ho')">호 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             <p class="tr-sum">정확한 체형 평가와 근본 원인 설명으로 만드는 건강한 일상</p>
-            <a class="tr-card-link" href="../card.html?slug=ds9h1w63" onclick="if(window.sgTC)sgTC('ds_ho')">개인 명함 · 사진·경력·예약 <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article>
         <article class="tr-card" id="trainer-jin">
           <div class="tr-body">
-            <div class="tr-top">
-              <span class="tr-role">트레이너</span>
-              <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=ds5j8v40" aria-label="진 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('ds_jin')">진 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
-            </div>
-            <div class="tr-tags"><span class="tr-tag">초보 운동습관 형성</span><span class="tr-tag">식단·생활루틴 밀착케어</span><span class="tr-tag">높은 재등록률</span></div>
+            <span class="tr-goal">다이어트 · 식단</span>
+            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=ds5j8v40" aria-label="진 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('ds_jin')">진 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             <p class="tr-sum">변화가 시작되면 운동은 습관이 됩니다 — 입문자 완주 밀착 케어</p>
-            <a class="tr-card-link" href="../card.html?slug=ds5j8v40" onclick="if(window.sgTC)sgTC('ds_jin')">개인 명함 · 사진·경력·예약 <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article></div>
 
@@ -1450,22 +1339,28 @@
         <p class="sec-sub">회원의 별도 서면 동의를 받아 성씨·연락처 없이 비식별 처리한 스퀘어짐 당산점 실제 회원 후기입니다. 트레이너 이름을 누르면 해당 트레이너의 개인 명함으로 이동합니다.</p>
       </div>
       <div class="sg-rev-filters">
-        <label class="sg-fld"><span class="sg-lb">목적</span>
+        <div class="sg-fgrp">
+          <span class="sg-lb">목적</span>
+          <div class="sg-pills" data-for="cat"></div>
           <select id="sg-cat-filter" class="sg-sel" aria-label="후기 목적 필터">
             <option value="전체">전체</option>
             <option value="다이어트">다이어트</option>
             <option value="바디 밸런스(체형 교정)">바디 밸런스(체형 교정)</option>
             <option value="통증·재활 케어">통증·재활 케어</option>
           </select>
-        </label>
-        <label class="sg-fld"><span class="sg-lb">기간</span>
+        </div>
+        <div class="sg-fgrp">
+          <span class="sg-lb">기간</span>
+          <div class="sg-pills" data-for="type"></div>
           <select id="sg-type-filter" class="sg-sel" aria-label="후기 기간 필터">
             <option value="전체">전체 기간</option>
             <option value="스타터 PT (1~2개월)">스타터 PT (1~2개월)</option>
             <option value="6개월 이상 장기 PT">6개월 이상 장기 PT</option>
           </select>
-        </label>
-        <label class="sg-fld"><span class="sg-lb">트레이너</span>
+        </div>
+        <div class="sg-fgrp">
+          <span class="sg-lb">트레이너</span>
+          <div class="sg-pills" data-for="trainer"></div>
           <select id="sg-trainer-filter" class="sg-sel" aria-label="후기 트레이너 필터">
             <option value="all">트레이너 전체</option>
             <option value="ds_rio">리오 트레이너</option>
@@ -1475,7 +1370,7 @@
             <option value="ds_ho">호 트레이너</option>
             <option value="ds_jin">진 트레이너</option>
           </select>
-        </label>
+        </div>
       </div>
       <div id="sg-review-grid" class="sg-rev-grid"></div>
     </section>
@@ -2053,6 +1948,40 @@
         if (selTr) fTr = selTr.value;
       }
 
+      // PC 알약 버튼 ↔ 모바일 선택 박스 상태 동기화 (옵션 목록은 select 한 곳에서만 관리)
+      var FILTER_IDS = { cat: "sg-cat-filter", type: "sg-type-filter", trainer: "sg-trainer-filter" };
+      function buildFilterPills() {
+        Object.keys(FILTER_IDS).forEach(function(k) {
+          var sel = document.getElementById(FILTER_IDS[k]);
+          var wrap = document.querySelector('.sg-pills[data-for="' + k + '"]');
+          if (!sel || !wrap) return;
+          wrap.innerHTML = Array.prototype.map.call(sel.options, function(o) {
+            return '<button type="button" class="sg-pill" data-filter="' + k + '" data-val="' + String(o.value).replace(/"/g, "&quot;") + '">' + o.textContent + '</button>';
+          }).join("");
+        });
+      }
+      function syncFilterPills() {
+        Object.keys(FILTER_IDS).forEach(function(k) {
+          var sel = document.getElementById(FILTER_IDS[k]);
+          if (!sel) return;
+          Array.prototype.forEach.call(document.querySelectorAll('.sg-pill[data-filter="' + k + '"]'), function(b) {
+            if (b.getAttribute("data-val") === sel.value) b.classList.add("is-on");
+            else b.classList.remove("is-on");
+          });
+        });
+      }
+      Array.prototype.forEach.call(document.querySelectorAll(".sg-pills"), function(wrap) {
+        wrap.addEventListener("click", function(e) {
+          var b = e.target && e.target.closest ? e.target.closest(".sg-pill") : null;
+          if (!b) return;
+          var sel = document.getElementById(FILTER_IDS[b.getAttribute("data-filter")]);
+          if (!sel) return;
+          sel.value = b.getAttribute("data-val");
+          readFilters(); syncFilterPills(); renderReviews();
+        });
+      });
+      buildFilterPills(); syncFilterPills();
+
       function renderReviews() {
         var list = allReviews.filter(function(r){
           if (fCat !== "전체" && r.category !== fCat) return false;
@@ -2093,7 +2022,7 @@
 
       ["sg-cat-filter", "sg-type-filter", "sg-trainer-filter"].forEach(function(id){
         var el = document.getElementById(id);
-        if (el) el.addEventListener("change", function(){ readFilters(); renderReviews(); });
+        if (el) el.addEventListener("change", function(){ readFilters(); syncFilterPills(); renderReviews(); });
       });
 
       if (cfg.API_URL) {
