@@ -11,6 +11,7 @@
   var PIX = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==";
   var R = {}, cache = {};
   var out = document.getElementById("out");
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
   function inject(html, url) {
     var err = "<scr" + "ipt>window.__errs=[];window.addEventListener('error',function(e){window.__errs.push('err:'+(e.message||String(e)))});window.addEventListener('unhandledrejection',function(e){window.__errs.push('rej:'+String(e.reason))});</scr" + "ipt>";
@@ -31,18 +32,20 @@
     });
   }
 
-  function measure(f, w, h, tag) {
+  async function measure(f, w, h, tag) {
     var W = f.contentWindow, D = f.contentDocument, o = { innerW: W.innerWidth, innerH: W.innerHeight };
     var cv = D.createElement("canvas").getContext("2d");
 
     var b = D.querySelector(".tr-goal");
     if (b) {
-      var cs = W.getComputedStyle(b), r = b.getBoundingClientRect();
+      var cs0 = W.getComputedStyle(b), r = b.getBoundingClientRect();
       var card = b.closest(".tr-card").getBoundingClientRect();
-      var nm = b.closest(".tr-body").querySelector(".tr-name").getBoundingClientRect();
-      o.badge = { text: b.textContent.trim(), fs: cs.fontSize, pad: cs.padding, w: Math.round(r.width),
-                  insideCard: r.right <= card.right + 0.5 && r.left >= card.left - 0.5,
-                  nameGap: Math.round(nm.top - r.bottom), fits: b.scrollWidth <= b.clientWidth + 1 };
+      o.badge = { text: b.textContent.trim(), fs: cs0.fontSize, pad: cs0.padding, w: Math.round(r.width),
+                  insideCard: r.right <= card.right + 0.5 && r.left >= card.left - 0.5 };
+      o.badgeAll = Array.prototype.map.call(D.querySelectorAll(".tr-goal"), function (x) {
+        var rr = x.getBoundingClientRect();
+        return { t: x.textContent.trim(), w: Math.round(rr.width), overflow: x.scrollWidth > x.clientWidth + 1 };
+      });
     }
 
     o.filter = { rows: [], docW: D.documentElement.scrollWidth,
@@ -52,19 +55,24 @@
       if (!el) { o.filter.rows.push({ id: id, missing: true }); return; }
       var cs = W.getComputedStyle(el);
       cv.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
-      var txt = el.options[el.selectedIndex].text;
-      var tw = cv.measureText(txt).width;
       var avail = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      o.filter.rows.push({ id: id, txt: txt, tw: Math.round(tw * 10) / 10, avail: Math.round(avail * 10) / 10,
-        fits: tw <= avail, boxW: Math.round(el.getBoundingClientRect().width),
-        bg: cs.backgroundColor, ap: cs.appearance, border: cs.borderTopWidth + " " + cs.borderTopColor,
-        fs: cs.fontSize, display: cs.display, borderStyle: cs.borderTopStyle });
+      var widest = 0, widestTxt = "";
+      Array.prototype.forEach.call(el.options, function (op) {
+        var tw = cv.measureText(op.text).width;
+        if (tw > widest) { widest = tw; widestTxt = op.text; }
+      });
+      o.filter.rows.push({ id: id, boxW: Math.round(el.getBoundingClientRect().width),
+        avail: Math.round(avail * 10) / 10, widestTxt: widestTxt, widest: Math.round(widest * 10) / 10,
+        allFit: widest <= avail, bg: cs.backgroundColor, ap: cs.appearance,
+        border: cs.borderTopWidth + " " + cs.borderTopColor, fs: cs.fontSize,
+        display: cs.display, arrow: cs.backgroundImage.slice(0, 18) });
     });
 
     W.scrollTo(0, 1500);
-    (function () {
-      var t = D.getElementById("sgTop"), bar = D.querySelector(".sg-mobile-bar");
-      if (!t || !bar) { o.top = { missing: true }; return; }
+    await wait(350);
+    var t = D.getElementById("sgTop"), bar = D.querySelector(".sg-mobile-bar");
+    if (!t || !bar) { o.top = { missing: true }; }
+    else {
       var br = t.getBoundingClientRect(), kr = bar.getBoundingClientRect();
       function ov(a, c) {
         var x = Math.max(0, Math.min(a.x + a.w, c.x + c.w) - Math.max(a.x, c.x));
@@ -72,39 +80,40 @@
         return Math.round(x * y);
       }
       var a = { x: br.x, y: br.y, w: br.width, h: br.height };
-      o.top = { vis: W.getComputedStyle(t).visibility, op: W.getComputedStyle(t).opacity,
-        rect: { x: Math.round(br.x), y: Math.round(br.y), w: Math.round(br.width), h: Math.round(br.height) },
+      o.top = { disp: W.getComputedStyle(t).display, vis: W.getComputedStyle(t).visibility, op: W.getComputedStyle(t).opacity,
+        cls: t.className, rect: { x: Math.round(br.x), y: Math.round(br.y), w: Math.round(br.width), h: Math.round(br.height) },
         bar: { x: Math.round(kr.x), y: Math.round(kr.y), w: Math.round(kr.width), h: Math.round(kr.height) },
         gap: Math.round(kr.y - (br.y + br.height)),
         overlaps: Array.prototype.map.call(bar.querySelectorAll("a"), function (l) {
-          return { t: l.textContent.trim(), a: ov(a, l.getBoundingClientRect()) };
-        }) };
-    })();
+          var lr = l.getBoundingClientRect();
+          return { t: l.textContent.trim(), a: ov(a, { x: lr.x, y: lr.y, w: lr.width, h: lr.height }) };
+        }),
+        scrollY: Math.round(W.scrollY) };
+    }
     W.scrollTo(0, 0);
 
-    (function () {
-      var v = D.getElementById("visit");
-      var links = Array.prototype.map.call(v.querySelectorAll(".brand-links a"), function (x) {
-        return { t: x.textContent.trim(), h: x.getAttribute("href") };
-      });
-      var gl = v.querySelector(".brand-links");
-      var row = Array.prototype.find.call(v.querySelectorAll(".info-row"), function (r) {
-        var lb = r.querySelector(".lb");
-        return lb && lb.textContent.trim() === "차량 반경";
-      });
-      var first = v.querySelector(".brand-links a");
-      o.visit = { links: links, cols: gl ? W.getComputedStyle(gl).gridTemplateColumns.split(" ").length : 0,
-        cta: v.querySelectorAll(".cta-card").length,
-        car: row ? row.querySelector("b").textContent.trim() : null,
-        btnBg: first ? W.getComputedStyle(first).backgroundColor : null,
-        btnBorder: first ? W.getComputedStyle(first).borderTopWidth + " " + W.getComputedStyle(first).borderTopColor : null,
-        btnColor: first ? W.getComputedStyle(first).color : null };
-    })();
+    var v = D.getElementById("visit");
+    var links = Array.prototype.map.call(v.querySelectorAll(".brand-links a"), function (x) {
+      return { t: x.textContent.trim(), h: x.getAttribute("href") };
+    });
+    var gl = v.querySelector(".brand-links");
+    var row = Array.prototype.find.call(v.querySelectorAll(".info-row"), function (r) {
+      var lb = r.querySelector(".lb");
+      return lb && lb.textContent.trim() === "차량 반경";
+    });
+    var first = v.querySelector(".brand-links a");
+    o.visit = { links: links, cols: gl ? W.getComputedStyle(gl).gridTemplateColumns.split(" ").length : 0,
+      cta: v.querySelectorAll(".cta-card").length,
+      car: row ? row.querySelector("b").textContent.trim() : null,
+      btnBg: first ? W.getComputedStyle(first).backgroundColor : null,
+      btnBorder: first ? W.getComputedStyle(first).borderTopWidth + " " + W.getComputedStyle(first).borderTopColor : null,
+      btnColor: first ? W.getComputedStyle(first).color : null,
+      visitW: Math.round(v.getBoundingClientRect().width), docW2: D.documentElement.scrollWidth };
 
-    o.mock = (function () {
-      if (typeof W.sgSetReviews !== "function") return { error: "sgSetReviews 없음" };
+    if (typeof W.sgSetReviews !== "function") { o.mock = { error: "sgSetReviews 없음" }; }
+    else {
       var ids = Array.prototype.map.call(D.querySelectorAll("#sg-trainer-filter option"), function (x) { return x.value; })
-        .filter(function (v) { return v !== "all"; });
+        .filter(function (v2) { return v2 !== "all"; });
       var arr = [];
       for (var i = 0; i < 9; i++) {
         var tid = ids[i % ids.length];
@@ -123,33 +132,23 @@
       }
       W.sgSetReviews(arr);
       var cards = D.querySelectorAll("#sg-review-grid .sg-rcard");
-      var first = cards[0];
-      return { cards: cards.length,
-        sum: first ? first.querySelectorAll(".sg-rcard-sum li").length : 0,
-        thumbs: first ? first.querySelectorAll(".sg-thumb").length : 0,
-        mediaBtns: first ? first.querySelectorAll(".sg-mbtn").length : 0,
-        toggle: first && first.querySelector(".sg-rev-toggle") ? first.querySelector(".sg-rev-toggle").textContent.trim() : null,
+      var firstC = cards[0];
+      o.mock = { cards: cards.length,
+        sum: firstC ? firstC.querySelectorAll(".sg-rcard-sum li").length : 0,
+        thumbs: firstC ? firstC.querySelectorAll(".sg-thumb").length : 0,
+        mediaBtns: firstC ? firstC.querySelectorAll(".sg-mbtn").length : 0,
+        toggle: firstC && firstC.querySelector(".sg-rev-toggle") ? firstC.querySelector(".sg-rev-toggle").textContent.trim() : null,
         more: D.querySelector(".sg-more-btn") ? D.querySelector(".sg-more-btn").textContent.trim() : null,
         count: D.getElementById("sg-review-count") ? D.getElementById("sg-review-count").textContent : null };
-    })();
 
-    (function () {
-      var t = D.querySelector(".sg-rev-toggle");
-      if (!t) { o.toggle = { error: "토글 없음" }; return; }
-      t.click();
-      var body = D.querySelector(".sg-review-body");
-      o.toggle = { open: body.classList.contains("is-open"), text: t.textContent.trim(), aria: t.getAttribute("aria-expanded"),
-                   bodyH: Math.round(body.getBoundingClientRect().height) };
-    })();
-
-    (function () {
-      var m = D.querySelector(".sg-more-btn");
-      if (!m) { o.more = { error: "더보기 없음" }; return; }
-      m.click();
-      o.more = { cards: D.querySelectorAll("#sg-review-grid .sg-rcard").length, moreLeft: !!D.querySelector(".sg-more-btn") };
-    })();
-
-    (function () {
+      var tg = D.querySelector(".sg-rev-toggle");
+      if (tg) {
+        tg.click();
+        var body = D.querySelector(".sg-review-body");
+        o.toggle = { open: body.classList.contains("is-open"), text: tg.textContent.trim(), aria: tg.getAttribute("aria-expanded") };
+      }
+      var mb = D.querySelector(".sg-more-btn");
+      if (mb) { mb.click(); o.more = { cards: D.querySelectorAll("#sg-review-grid .sg-rcard").length, moreLeft: !!D.querySelector(".sg-more-btn") }; }
       var sel = D.getElementById("sg-cat-filter");
       var had = D.querySelectorAll("#sg-review-grid .sg-rcard").length;
       sel.selectedIndex = 1;
@@ -160,7 +159,7 @@
         count: D.getElementById("sg-review-count").textContent };
       sel.selectedIndex = 0;
       sel.dispatchEvent(new W.Event("change"));
-    })();
+    }
 
     o.errors = W.__errs || ["(수집기 없음)"];
     return o;
@@ -170,17 +169,17 @@
     var urls = BR.map(function (b) { return location.origin + "/" + b + "/"; });
     await Promise.all(urls.map(function (u) {
       return fetch(u, { cache: "reload" }).then(function (r) { return r.text(); })
-        .then(function (t) { cache[u] = t; })
+        .then(function (t2) { cache[u] = t2; })
         .catch(function (e) { cache[u] = "<html><body>fetch fail " + e + "</body></html>"; });
     }));
     for (var i = 0; i < BR.length; i++) {
       for (var j = 0; j < SIZES.length; j++) {
         var u = urls[i], w = SIZES[j][0], h = SIZES[j][1], tag = SIZES[j][2];
         var f = await load(u, w, h);
-        try { R[BR[i] + "-" + tag] = measure(f, w, h, tag); }
-        catch (e) { R[BR[i] + "-" + tag] = { MEASURE_ERROR: String(e) }; }
+        try { R[BR[i] + "-" + tag] = await measure(f, w, h, tag); }
+        catch (e2) { R[BR[i] + "-" + tag] = { MEASURE_ERROR: String(e2) }; }
         f.remove();
-        out.textContent = JSON.stringify(R);
+        out.textContent = JSON.stringify(R, null, 1);
       }
     }
     out.textContent = JSON.stringify(R, null, 1);
