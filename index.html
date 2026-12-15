@@ -757,10 +757,6 @@
   tbody td:first-child{border-left:0;}
   tbody tr:last-child td{border-bottom:0;}
   td.time{font-weight:700;color:var(--ink);white-space:nowrap;background:#FCFDFE;font-variant-numeric:tabular-nums;}
-  /* 모바일 GX 시간표: 왼쪽 시간 열 고정, 요일 열만 가로 스크롤 */
-  .gx-table th:first-child,
-  .gx-table td:first-child{position:sticky;left:0;z-index:2;background:#FCFDFE;box-shadow:6px 0 8px -8px rgba(15,23,42,.45);}
-  .gx-table thead th:first-child{background:var(--line-soft);z-index:3;}
   td .yo{color:#B45309;font-weight:800;}
   .table-note{margin:10px 0 0;font-size:11.5px;color:#64748B;}
 
@@ -879,23 +875,23 @@
   .tr-name .tr-name-go{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--gold);}
   .tr-sum{margin:8px 0 0;font-size:12.8px;color:#334155;line-height:1.6;}
   /* ── 트레이너 카드: 네이버 블로그 후기·리뷰 근거 (2026-12-15 복원) ── */
-  .tr-blogs{margin:0 0 12px;padding:10px 11px 9px;border:1px solid #FDE68A;border-radius:11px;background:#FFFDF8;}
+  .tr-blogs{margin:0 0 12px;padding:10px 11px 9px;border:1px solid #BBF7D0;border-radius:11px;background:#F0FDF4;}
   .tr-blogs-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 7px;}
-  .tr-blogs-hd b{font-size:10.5px;font-weight:800;letter-spacing:.03em;color:#B45309;}
-  .tr-blogs-hd em{font-style:normal;font-size:9.5px;font-weight:800;color:#94A3B8;letter-spacing:.02em;}
+  .tr-blogs-hd b{font-size:10.5px;font-weight:800;letter-spacing:.03em;color:#166534;}
+  .tr-blogs-hd em{font-style:normal;font-size:9.5px;font-weight:800;color:#4D7C5F;letter-spacing:.02em;}
   .tr-blogs-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;}
   .tr-blogs-list li{margin:0;}
   .tr-blogs-list a{
     display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:9px;
     padding:7px 8px 6px;color:var(--ink);transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease;
   }
-  .tr-blogs-list a:hover,.tr-blogs-list a:focus-visible{border-color:var(--gold-pale);box-shadow:0 8px 18px -14px rgba(15,23,42,.55);transform:translateY(-1px);}
+  .tr-blogs-list a:hover,.tr-blogs-list a:focus-visible{border-color:#86EFAC;box-shadow:0 8px 18px -14px rgba(15,23,42,.55);transform:translateY(-1px);}
   .trb-tag{
-    display:inline-block;font-size:9px;font-weight:800;color:#92400E;background:#FEF3C7;
-    border:1px solid #FDE68A;border-radius:5px;padding:1px 5px;margin-right:5px;vertical-align:1px;letter-spacing:-.01em;
+    display:inline-block;font-size:9px;font-weight:800;color:#166534;background:#DCFCE7;
+    border:1px solid #BBF7D0;border-radius:5px;padding:1px 5px;margin-right:5px;vertical-align:1px;letter-spacing:-.01em;
   }
   .trb-title{font-size:11.5px;font-weight:800;color:#1E293B;line-height:1.45;letter-spacing:-.02em;}
-  .trb-go{font-size:10px;font-weight:800;color:var(--gold);margin-left:4px;}
+  .trb-go{font-size:10px;font-weight:800;color:#15803D;margin-left:4px;}
   .trb-tag.is-trainer{color:#1E40AF;background:#EFF6FF;border-color:#BFDBFE;}
   .trb-tag.is-profile{color:#475569;background:#F1F5F9;border-color:#E2E8F0;}
   .trb-sum{display:block;margin-top:3px;font-size:10.8px;font-weight:500;color:#475569;line-height:1.5;}
@@ -999,6 +995,8 @@
     .main{margin-left:0;}
     .panel{display:block !important;}
   }
+  .tr-blog-all{display:inline-block;margin-top:8px;font-size:11px;font-weight:800;color:#15803D;text-decoration:none;letter-spacing:-.01em;}
+  .tr-blog-all:hover,.tr-blog-all:focus-visible{text-decoration:underline;}
 </style>
 <style id="copy-protect-style">
   /* [copy-protect] 2026-12-12 추가: 본문 선택·이미지 드래그·복사 방지 (링크·버튼·입력창은 정상 동작) */
@@ -1134,19 +1132,6 @@
     .sg-sel{padding:6px 15px 6px 6px;font-size:10px;background-position:right 4px center;}
   }
 
-  /* ③ 모바일 맨 위로(^) 플로팅 버튼 — 하단 고정바 위 */
-  .sg-top{display:none;}
-  @media (max-width:1024px){
-    .sg-top{display:flex;position:fixed;right:14px;bottom:78px;z-index:998;width:42px;height:42px;
-      align-items:center;justify-content:center;border-radius:50%;cursor:pointer;
-      border:1px solid rgba(255,255,255,.24);background:rgba(15,23,42,.88);color:#fff;
-      box-shadow:0 10px 24px -14px rgba(2,6,23,.9);
-      opacity:0;visibility:hidden;transform:translateY(6px);
-      transition:opacity .18s ease,transform .18s ease,visibility .18s ease;}
-    .sg-top.is-on{opacity:1;visibility:visible;transform:none;}
-    .sg-top:active{transform:translateY(1px);}
-  }
-
   /* ⑥ 후기 아카이브: 요약·사진·토글·더보기 */
   .sg-rcard-sum{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:11px 12px;margin-bottom:10px;list-style:none;}
   .sg-rcard-sum li{display:flex;gap:6px;font-size:12.5px;color:#334155;line-height:1.62;}
@@ -1206,39 +1191,42 @@
     .sg-dd-menu .sg-dd-opt{font-size:10.5px;}
   }
 
-  /* ② GX 외 모든 표 — 모바일 폭 맞춤(칸 비율 + 줄바꿈) */
+  /* ② 일반 표: 1열(구분) 폭을 좁혀 두 줄로 — 가운데 설명·오른쪽 가격 칸 여유 확보, 둥근 외곽선 1줄 마감 */
+  .table-wrap{overflow:hidden;border-radius:12px;background:#FFFFFF;}
+  .table-wrap>table{border-radius:inherit;}
+  .price-table th:first-child{width:15%;}
+  .price-table th:last-child{width:22%;}
+  .price-table th:first-child,.price-table th:last-child{white-space:normal;}
+  .price-table td.item{white-space:normal;word-break:keep-all;line-height:1.42;}
+  .price-table td.cost{line-height:1.42;}
+  .price-table th:first-child,.price-table td.item{padding-left:10px !important;padding-right:6px !important;}
   @media (max-width:640px){
-    .table-wrap{overflow-x:visible;}
     table{min-width:0;width:100%;table-layout:fixed;font-size:12px;}
     table caption{font-size:11px;}
     table th,table td{white-space:normal;word-break:keep-all;overflow-wrap:break-word;}
     thead th{padding:8px 4px;font-size:11px;line-height:1.35;}
     tbody td{padding:8px 4px;line-height:1.5;}
     td.time{white-space:normal;}
-    .price-table th:first-child{width:30%;}
-    .price-table th:last-child{width:25%;}
-    .price-table td.item,.price-table td.detail,.price-table td.cost{padding-left:6px;padding-right:6px;}
-    .price-table td.item{white-space:normal;}
-    .price-table td.cost{white-space:normal;}
+    .price-table th:first-child{width:24%;}
+    .price-table th:last-child{width:27%;}
+    .price-table td.item,.price-table td.detail,.price-table td.cost{white-space:normal;word-break:keep-all;overflow-wrap:break-word;}
+    .price-table th:first-child,.price-table td.item{padding-left:5px !important;padding-right:3px !important;font-size:11px;line-height:1.4;}
+    .price-table td.detail{padding-left:5px;padding-right:5px;font-size:11.5px;}
+    .price-table td.cost{padding-left:3px;padding-right:5px;font-size:11.5px;}
     .table-note{font-size:11px;}
   }
 
-  /* ③ GX 시간표 — 모바일 요일별 세로 목록 */
-  .gx-mobile{display:none;}
+  /* ③ GX 시간표: PC·모바일 같은 표 하나(가로 스크롤 없음) — 모바일은 시작 시간·짧은 이름으로 압축 */
+  .gx-table .gt-full{display:inline;}
+  .gx-table .gt-short{display:none;}
   @media (max-width:640px){
-    .gx-wrap{display:none;}
-    .gx-mobile{display:grid;gap:10px;margin:2px 0 12px;}
-    .gx-day{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;}
-    .gx-day-h{display:flex;align-items:center;gap:7px;margin:0;padding:9px 12px;background:var(--line-soft);
-      font-size:12.5px;font-weight:800;color:#0F172A;letter-spacing:-.01em;line-height:1.35;}
-    .gx-day-list{list-style:none;margin:0;padding:6px 12px 10px;}
-    .gx-slot{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--line-soft);
-      font-size:12.5px;line-height:1.45;}
-    .gx-slot:last-child{border-bottom:0;}
-    .gx-t{flex:0 0 94px;font-weight:800;color:#0F172A;font-variant-numeric:tabular-nums;}
-    .gx-cls{flex:1 1 auto;min-width:0;color:#334155;}
-    .gx-cls .yo{color:#B45309;font-weight:800;}
-    .gx-empty{padding:8px 0 2px;font-size:12px;color:#94A3B8;}
+    .gx-table{table-layout:fixed;}
+    .gx-table th:first-child,.gx-table td:first-child{position:static;box-shadow:none;}
+    .gx-table thead th{padding:7px 1px;font-size:10.5px;}
+    .gx-table tbody td{padding:8px 1px;font-size:10.5px;line-height:1.3;}
+    .gx-table th:first-child,.gx-table td.time{width:20%;}
+    .gx-table .gt-full{display:none;}
+    .gx-table .gt-short{display:inline;}
   }
 </style>
 </head>
@@ -1454,6 +1442,7 @@
                 <li><a href="https://blog.naver.com/squaregym2/223672339612" target="_blank" rel="noopener noreferrer" aria-label="회원 후기 [당산역PT/RIO매니저님] 박*희 회원님 BEFORE &amp; AFTER 후기 / 바디프로필 촬영 (새 창에서 원문 열기)"><span class="trb-tag is-review">회원 후기</span><span class="trb-title">[당산역PT/RIO매니저님] 박*희 회원님 BEFORE &amp; AFTER 후기 / 바디프로필 촬영</span><span class="trb-go" aria-hidden="true">↗</span><span class="trb-sum">잘못된 PT로 부상을 겪어 PT를 불신하던 회원이 리오 트레이너와 3개월 식단·운동 후 바디프로필을 찍고, 만성 손목·어깨 통증도 덜었다는 후기</span><span class="trb-meta">2024.11.25 · 공식 블로그</span></a></li>
                 <li><a href="https://blog.naver.com/squaregym2/223920590159" target="_blank" rel="noopener noreferrer" aria-label="프로필 ★ SQUAREGYM / 당산 ★ 리오(RIO) (새 창에서 원문 열기)"><span class="trb-tag is-profile">프로필</span><span class="trb-title">★ SQUAREGYM / 당산 ★ 리오(RIO)</span><span class="trb-go" aria-hidden="true">↗</span><span class="trb-sum">오십견·어깨충돌·허리디스크 재활과 체형 불균형 케어를 앞세운 리오 트레이너 공식 프로필 카드</span><span class="trb-meta">2025.7.3 · 공식 블로그</span></a></li>
               </ul>
+              <a class="tr-blog-all" href="https://blog.naver.com/squaregym2" target="_blank" rel="noopener noreferrer">블로그 후기 보러가기 →</a>
             </div>
           </div>
         </article>
@@ -1469,6 +1458,7 @@
                 <li><a href="https://blog.naver.com/squaregym2/223793526696" target="_blank" rel="noopener noreferrer" aria-label="트레이너 글 [당산역PT/앨런 팀장] 신규머신 2편: 등 운동 / 플레이트로드 풀다운 운동방법 (새 창에서 원문 열기)"><span class="trb-tag is-trainer">트레이너 글</span><span class="trb-title">[당산역PT/앨런 팀장] 신규머신 2편: 등 운동 / 플레이트로드 풀다운 운동방법</span><span class="trb-go" aria-hidden="true">↗</span><span class="trb-sum">앨런 트레이너가 직접 잡아준 플레이트로드 풀다운 자세와 그립별 자극 포인트, 세트·횟수 가이드</span><span class="trb-meta">2025.3.12 · 공식 블로그</span></a></li>
                 <li><a href="https://blog.naver.com/squaregym2/223920594111" target="_blank" rel="noopener noreferrer" aria-label="프로필 ★ SQUAREGYM / 당산 ★ 앨런(ALLEN) (새 창에서 원문 열기)"><span class="trb-tag is-profile">프로필</span><span class="trb-title">★ SQUAREGYM / 당산 ★ 앨런(ALLEN)</span><span class="trb-go" aria-hidden="true">↗</span><span class="trb-sum">전 신라호텔 트레이너·1급 생활스포츠지도사·NASM 초청 이력이 담긴 앨런 트레이너 공식 프로필 카드</span><span class="trb-meta">2025.7.3 · 공식 블로그</span></a></li>
               </ul>
+              <a class="tr-blog-all" href="https://blog.naver.com/squaregym2" target="_blank" rel="noopener noreferrer">블로그 후기 보러가기 →</a>
             </div>
           </div>
         </article>
@@ -1483,6 +1473,7 @@
                 <li><a href="https://m.place.naver.com/place/34363115/review/ugc" target="_blank" rel="noopener noreferrer" aria-label="후기 모음 스퀘어짐 당산점 네이버 블로그 후기 모음 (새 창에서 원문 열기)"><span class="trb-tag is-review">후기 모음</span><span class="trb-title">스퀘어짐 당산점 네이버 블로그 후기 모음</span><span class="trb-go" aria-hidden="true">↗</span><span class="trb-sum">회원이 직접 쓴 PT·시설 블로그 후기 전체 목록(496건, 2026.12.12 기준) — 딘 트레이너 지정 후기는 상담 시 매칭</span><span class="trb-meta">2026.12.12 기준 · 네이버 플레이스</span></a></li>
                 <li><a href="https://blog.naver.com/squaregym2/224205578306" target="_blank" rel="noopener noreferrer" aria-label="프로필 ★SQUAREGYM/당산★ 딘(Dean) (새 창에서 원문 열기)"><span class="trb-tag is-profile">프로필</span><span class="trb-title">★SQUAREGYM/당산★ 딘(Dean)</span><span class="trb-go" aria-hidden="true">↗</span><span class="trb-sum">여성 다이어트·바디라인과 글라스톤 근막·재활 케어를 앞세운 딘 트레이너 공식 프로필 카드</span><span class="trb-meta">2026.3.5 · 공식 블로그</span></a></li>
               </ul>
+              <a class="tr-blog-all" href="https://blog.naver.com/squaregym2" target="_blank" rel="noopener noreferrer">블로그 후기 보러가기 →</a>
             </div>
           </div>
         </article>
@@ -1497,6 +1488,7 @@
                 <li><a href="https://m.place.naver.com/place/34363115/review/ugc" target="_blank" rel="noopener noreferrer" aria-label="후기 모음 스퀘어짐 당산점 네이버 블로그 후기 모음 (새 창에서 원문 열기)"><span class="trb-tag is-review">후기 모음</span><span class="trb-title">스퀘어짐 당산점 네이버 블로그 후기 모음</span><span class="trb-go" aria-hidden="true">↗</span><span class="trb-sum">회원이 직접 쓴 PT·시설 블로그 후기 전체 목록(496건, 2026.12.12 기준) — 마크 트레이너 지정 후기는 상담 시 매칭</span><span class="trb-meta">2026.12.12 기준 · 네이버 플레이스</span></a></li>
                 <li><a href="https://blog.naver.com/squaregym2/223920615966" target="_blank" rel="noopener noreferrer" aria-label="프로필 ★SQUAREGYM/당산★ 마크(Mark) (새 창에서 원문 열기)"><span class="trb-tag is-profile">프로필</span><span class="trb-title">★SQUAREGYM/당산★ 마크(Mark)</span><span class="trb-go" aria-hidden="true">↗</span><span class="trb-sum">기초 움직임·체형교정과 타깃 자극점 코칭, 바디프로필 포징을 앞세운 마크 트레이너 공식 프로필 카드</span><span class="trb-meta">2025.7.3 · 공식 블로그</span></a></li>
               </ul>
+              <a class="tr-blog-all" href="https://blog.naver.com/squaregym2" target="_blank" rel="noopener noreferrer">블로그 후기 보러가기 →</a>
             </div>
           </div>
         </article>
@@ -1512,6 +1504,7 @@
                 <li><a href="https://blog.naver.com/lsh910326/224501859113" target="_blank" rel="noopener noreferrer" aria-label="회원 변화 당산역PT, 운동을 시작하기 전 내 몸의 균형부터 확인해야 하는 이유 (새 창에서 원문 열기)"><span class="trb-tag is-review">회원 변화</span><span class="trb-title">당산역PT, 운동을 시작하기 전 내 몸의 균형부터 확인해야 하는 이유</span><span class="trb-go" aria-hidden="true">↗</span><span class="trb-sum">어깨 높이·머리 위치·체간 비대칭이 정돈된 두 회원의 비포·애프터 사례와 움직임 평가 설명</span><span class="trb-meta">2026.12.2 · 호 트레이너 블로그</span></a></li>
                 <li><a href="https://blog.naver.com/lsh910326/224488754632" target="_blank" rel="noopener noreferrer" aria-label="트레이너 글 [당산역PT/당산역피티] 운동을 시작하기 전 꼭 알아야 할 것들 (새 창에서 원문 열기)"><span class="trb-tag is-trainer">트레이너 글</span><span class="trb-title">[당산역PT/당산역피티] 운동을 시작하기 전 꼭 알아야 할 것들</span><span class="trb-go" aria-hidden="true">↗</span><span class="trb-sum">호 트레이너가 밝힌 PT 선택 기준 — 현재 체력·움직임에 맞는 운동, 스스로 익히는 과정, 일상 습관</span><span class="trb-meta">2026.11.23 · 호 트레이너 블로그</span></a></li>
               </ul>
+              <a class="tr-blog-all" href="https://blog.naver.com/squaregym2" target="_blank" rel="noopener noreferrer">블로그 후기 보러가기 →</a>
             </div>
           </div>
         </article>
@@ -1525,6 +1518,7 @@
               <ul class="tr-blogs-list">
                 <li><a href="https://blog.naver.com/squaregym2/224182829647" target="_blank" rel="noopener noreferrer" aria-label="프로필 ★SQUAREGYM/당산★ 진(Jin) (새 창에서 원문 열기)"><span class="trb-tag is-profile">프로필</span><span class="trb-title">★SQUAREGYM/당산★ 진(Jin)</span><span class="trb-go" aria-hidden="true">↗</span><span class="trb-sum">입문자 운동 습관 형성과 식단·생활루틴 밀착 케어를 앞세운 진 트레이너 공식 프로필 카드</span><span class="trb-meta">2026.2.13 · 공식 블로그</span></a></li>
               </ul>
+              <a class="tr-blog-all" href="https://blog.naver.com/squaregym2" target="_blank" rel="noopener noreferrer">블로그 후기 보러가기 →</a>
             </div>
           </div>
         </article></div>
@@ -1538,7 +1532,7 @@
       <div class="phead sg-rev-head">
         <span class="eyebrow">Verified Member Reviews</span>
         <h2 class="sec" id="reviews-title">자체 회원 후기 아카이브</h2>
-        <p class="sec-sub">회원의 별도 서면 동의를 받아 성씨·연락처 없이 비식별 처리한 스퀘어짐 당산점 실제 회원 후기입니다. 트레이너 이름을 누르면 해당 트레이너의 개인 명함으로 이동합니다.</p>
+        <p class="sec-sub">회원의 별도 서면 동의를 받아 실명·연락처 없이 비식별 처리한 스퀘어짐 당산점 실제 회원 후기입니다. 트레이너 이름을 누르면 해당 트레이너의 개인 명함으로 이동합니다.</p>
       </div>
       <div class="sg-rev-filters">
         <div class="sg-fgrp">
@@ -1663,42 +1657,42 @@
             </thead>
             <tbody>
               <tr>
-                <td class="item">스타터 PT 패키지</td>
+                <td class="item">스타터 PT<br />패키지</td>
                 <td class="detail">1:1 정규 50분 PT 10회 + 헬스 3개월 (주 1회 인바디·식단·운동일지 포함)</td>
                 <td class="cost">290,000원</td>
               </tr>
               <tr>
-                <td class="item">12월 PT 6개월 패키지</td>
+                <td class="item">12월 PT<br />6개월 패키지</td>
                 <td class="detail">1:1 정규 50분 PT 10회 + 헬스 6개월 (꾸준 유지형 결합 패키지)</td>
                 <td class="cost">350,000원</td>
               </tr>
               <tr>
-                <td class="item">여성 올케어 패키지</td>
+                <td class="item">여성 올케어<br />패키지</td>
                 <td class="detail">스타터 PT 8회 + 정통 GX 요가 8회 + 헬스 3개월</td>
                 <td class="cost">320,000원</td>
               </tr>
               <tr>
-                <td class="item">헬스 회원권 (12월)</td>
+                <td class="item">헬스 회원권<br />(12월)</td>
                 <td class="detail">3개월 180,000원 · 6개월 290,000원 · 12개월 390,000원 (락커·운동복 별도)</td>
                 <td class="cost">18만 ~ 39만 원</td>
               </tr>
               <tr>
-                <td class="item">GX · 요가 1개월</td>
+                <td class="item">GX · 요가<br />1개월</td>
                 <td class="detail">주 2타임(8회) 80,000원 · 주 3타임(12회) 100,000원 · 주 5타임(20회) 150,000원</td>
                 <td class="cost">8만 ~ 15만 원</td>
               </tr>
               <tr>
-                <td class="item">GX · 요가 3개월</td>
+                <td class="item">GX · 요가<br />3개월</td>
                 <td class="detail">주 2타임(24회) 180,000원 · 주 3타임(36회) 210,000원 · 주 5타임(60회) 300,000원</td>
                 <td class="cost">18만 ~ 30만 원</td>
               </tr>
               <tr>
-                <td class="item">일일 입장권</td>
+                <td class="item">일일<br />입장권</td>
                 <td class="detail">일반 20,000원 → <strong>네이버 영수증 리뷰 작성 시 9,900원</strong> (운동복·수건·샤워 포함)</td>
                 <td class="cost">9,900원 / 20,000원</td>
               </tr>
               <tr>
-                <td class="item">추가 옵션</td>
+                <td class="item">추가<br />옵션</td>
                 <td class="detail">운동복·수건 월 10,000원(3개월 30,000원) · 개인 락커 월 10,000원(3개월 30,000원) · GX에 헬스 추가 월 20,000원(3개월 60,000원)</td>
                 <td class="cost">영수증 리뷰 시 옵션 50% 할인</td>
               </tr>
@@ -1718,73 +1712,17 @@
               <tr><th scope="col">시간</th><th scope="col">월</th><th scope="col">화</th><th scope="col">수</th><th scope="col">목</th><th scope="col">금</th></tr>
             </thead>
             <tbody>
-              <tr><td class="time">09:00~09:50</td><td colspan="5">다이어트댄스</td></tr>
-              <tr><td class="time">10:00~10:50</td><td colspan="5">방송댄스 (신설 예정)</td></tr>
-              <tr><td class="time">11:00~11:50</td><td>그룹PT</td><td><span class="yo">요가</span></td><td>그룹PT</td><td><span class="yo">요가</span></td><td>—</td></tr>
-              <tr><td class="time">18:30~19:20</td><td colspan="5">신설 희망 시간대 (회원 모집 중)</td></tr>
-              <tr><td class="time">19:30~20:20</td><td>줌바댄스</td><td><span class="yo">요가</span></td><td>줌바댄스</td><td><span class="yo">요가</span></td><td>줌바댄스</td></tr>
-              <tr><td class="time">20:30~21:20</td><td colspan="5">신설 희망 시간대 (회원 모집 중)</td></tr>
+              <tr><td class="time"><span class="gt-full">09:00~09:50</span><span class="gt-short">09:00</span></td><td colspan="5" title="다이어트댄스">댄스</td></tr>
+              <tr><td class="time"><span class="gt-full">10:00~10:50</span><span class="gt-short">10:00</span></td><td colspan="5" title="방송댄스 (신설 예정)">방송</td></tr>
+              <tr><td class="time"><span class="gt-full">11:00~11:50</span><span class="gt-short">11:00</span></td><td title="그룹PT">그룹PT</td><td><span class="yo">요가</span></td><td title="그룹PT">그룹PT</td><td><span class="yo">요가</span></td><td>—</td></tr>
+              <tr><td class="time"><span class="gt-full">18:30~19:20</span><span class="gt-short">18:30</span></td><td colspan="5" title="신설 희망 시간대 (회원 모집 중)">신설</td></tr>
+              <tr><td class="time"><span class="gt-full">19:30~20:20</span><span class="gt-short">19:30</span></td><td title="줌바댄스">줌바</td><td><span class="yo">요가</span></td><td title="줌바댄스">줌바</td><td><span class="yo">요가</span></td><td title="줌바댄스">줌바</td></tr>
+              <tr><td class="time"><span class="gt-full">20:30~21:20</span><span class="gt-short">20:30</span></td><td colspan="5" title="신설 희망 시간대 (회원 모집 중)">신설</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="gx-mobile" role="list" aria-label="GX 시간표 요일별 안내">
-        <div class="gx-day" role="listitem">
-          <h4 class="gx-day-h">월요일</h4>
-          <ul class="gx-day-list">
-            <li class="gx-slot"><span class="gx-t">09:00~09:50</span><span class="gx-cls">다이어트댄스</span></li>
-            <li class="gx-slot"><span class="gx-t">10:00~10:50</span><span class="gx-cls">방송댄스 (신설 예정)</span></li>
-            <li class="gx-slot"><span class="gx-t">11:00~11:50</span><span class="gx-cls">그룹PT</span></li>
-            <li class="gx-slot"><span class="gx-t">18:30~19:20</span><span class="gx-cls">신설 희망 시간대 (회원 모집 중)</span></li>
-            <li class="gx-slot"><span class="gx-t">19:30~20:20</span><span class="gx-cls">줌바댄스</span></li>
-            <li class="gx-slot"><span class="gx-t">20:30~21:20</span><span class="gx-cls">신설 희망 시간대 (회원 모집 중)</span></li>
-          </ul>
-        </div>
-        <div class="gx-day" role="listitem">
-          <h4 class="gx-day-h">화요일</h4>
-          <ul class="gx-day-list">
-            <li class="gx-slot"><span class="gx-t">09:00~09:50</span><span class="gx-cls">다이어트댄스</span></li>
-            <li class="gx-slot"><span class="gx-t">10:00~10:50</span><span class="gx-cls">방송댄스 (신설 예정)</span></li>
-            <li class="gx-slot"><span class="gx-t">11:00~11:50</span><span class="gx-cls"><span class="yo">요가</span></span></li>
-            <li class="gx-slot"><span class="gx-t">18:30~19:20</span><span class="gx-cls">신설 희망 시간대 (회원 모집 중)</span></li>
-            <li class="gx-slot"><span class="gx-t">19:30~20:20</span><span class="gx-cls"><span class="yo">요가</span></span></li>
-            <li class="gx-slot"><span class="gx-t">20:30~21:20</span><span class="gx-cls">신설 희망 시간대 (회원 모집 중)</span></li>
-          </ul>
-        </div>
-        <div class="gx-day" role="listitem">
-          <h4 class="gx-day-h">수요일</h4>
-          <ul class="gx-day-list">
-            <li class="gx-slot"><span class="gx-t">09:00~09:50</span><span class="gx-cls">다이어트댄스</span></li>
-            <li class="gx-slot"><span class="gx-t">10:00~10:50</span><span class="gx-cls">방송댄스 (신설 예정)</span></li>
-            <li class="gx-slot"><span class="gx-t">11:00~11:50</span><span class="gx-cls">그룹PT</span></li>
-            <li class="gx-slot"><span class="gx-t">18:30~19:20</span><span class="gx-cls">신설 희망 시간대 (회원 모집 중)</span></li>
-            <li class="gx-slot"><span class="gx-t">19:30~20:20</span><span class="gx-cls">줌바댄스</span></li>
-            <li class="gx-slot"><span class="gx-t">20:30~21:20</span><span class="gx-cls">신설 희망 시간대 (회원 모집 중)</span></li>
-          </ul>
-        </div>
-        <div class="gx-day" role="listitem">
-          <h4 class="gx-day-h">목요일</h4>
-          <ul class="gx-day-list">
-            <li class="gx-slot"><span class="gx-t">09:00~09:50</span><span class="gx-cls">다이어트댄스</span></li>
-            <li class="gx-slot"><span class="gx-t">10:00~10:50</span><span class="gx-cls">방송댄스 (신설 예정)</span></li>
-            <li class="gx-slot"><span class="gx-t">11:00~11:50</span><span class="gx-cls"><span class="yo">요가</span></span></li>
-            <li class="gx-slot"><span class="gx-t">18:30~19:20</span><span class="gx-cls">신설 희망 시간대 (회원 모집 중)</span></li>
-            <li class="gx-slot"><span class="gx-t">19:30~20:20</span><span class="gx-cls"><span class="yo">요가</span></span></li>
-            <li class="gx-slot"><span class="gx-t">20:30~21:20</span><span class="gx-cls">신설 희망 시간대 (회원 모집 중)</span></li>
-          </ul>
-        </div>
-        <div class="gx-day" role="listitem">
-          <h4 class="gx-day-h">금요일</h4>
-          <ul class="gx-day-list">
-            <li class="gx-slot"><span class="gx-t">09:00~09:50</span><span class="gx-cls">다이어트댄스</span></li>
-            <li class="gx-slot"><span class="gx-t">10:00~10:50</span><span class="gx-cls">방송댄스 (신설 예정)</span></li>
-            <li class="gx-slot"><span class="gx-t">18:30~19:20</span><span class="gx-cls">신설 희망 시간대 (회원 모집 중)</span></li>
-            <li class="gx-slot"><span class="gx-t">19:30~20:20</span><span class="gx-cls">줌바댄스</span></li>
-            <li class="gx-slot"><span class="gx-t">20:30~21:20</span><span class="gx-cls">신설 희망 시간대 (회원 모집 중)</span></li>
-          </ul>
-        </div>
-        </div>
 
-        <p class="table-note">요가 수업은 12월 등록 시 남은 12월 기간 무료 혜택을 제공하며, 적용 패키지 및 상세 기준은 상담 시 안내해 드립니다.</p>
+        <p class="table-note">요가 수업은 12월 등록 시 남은 12월 기간 무료 혜택을 제공하며, 적용 패키지 및 상세 기준은 상담 시 안내해 드립니다. 표기: 댄스=다이어트댄스, 방송=방송댄스(신설 예정), 줌바=줌바댄스, 신설=신설 희망 시간대(회원 모집 중)</p>
       </div>
 
       <div class="timetable">
@@ -2154,28 +2092,6 @@
     </div>
   </div>
 
-
-  <button type="button" class="sg-top" id="sgTop" aria-label="맨 위로 이동">
-    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5l7 7-1.6 1.6L13 9.2V19h-2V9.2L6.6 13.6 5 12z"/></svg>
-  </button>
-
-  <script>
-    (function () {
-      var btn = document.getElementById("sgTop");
-      if (!btn) return;
-      var mq = window.matchMedia("(max-width:1024px)");
-      function update() {
-        if (mq.matches && window.scrollY > 320) { btn.classList.add("is-on"); }
-        else { btn.classList.remove("is-on"); }
-      }
-      btn.addEventListener("click", function () {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-      window.addEventListener("scroll", update, { passive: true });
-      window.addEventListener("resize", update);
-      update();
-    })();
-  </script>
 
   <div class="sg-mobile-bar" aria-label="모바일 빠른 메뉴">
     <a href="https://m.booking.naver.com/booking/6/bizes/779950/items/6503783?theme=place&lang=ko&area=ple" target="_blank" rel="noopener noreferrer" onclick="window.sgTrack && window.sgTrack('click_naver_booking',{branch_code:'dangsan',source:'mobile_bar'})" style="background:transparent;border:1px solid rgba(255,255,255,0.35);color:#fff;display:flex;align-items:center;justify-content:center;gap:5px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="#03C75A"/><path d="M13.8 12.6L10.0 7H7v10h3.2v-5.6L14.0 17H17V7h-3.2v5.6z" fill="#fff"/></svg><span>네이버 예약</span></a>
