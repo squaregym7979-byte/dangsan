@@ -2,6 +2,14 @@
 
 > 서울 영등포구 당산역 11번 출구 도보 3분(182m, 영등포구청역 도보 8분), 데시앙루브 지하1층에 위치한 약 600평 규모의 대형 헬스·1:1 PT·요가·GX 피트니스 센터입니다. 당산역 가성비 PT 대표 상품인 ‘스타터 PT’(1:1 정규 50분 PT 10회 + 헬스 3개월 29만 원부터)를 비롯해 회원권·GX·일일권·옵션 전 가격을 투명하게 공개하며, 자주식 지하주차장 3시간 무료 이용과 무리한 PT 영업 없는 상담 환경을 지향합니다.
 
+
+## 공식 홈페이지 세부 페이지 (2026-12-19 추가)
+- 메인 홈페이지: https://squaregym7979-byte.github.io/dangsan/ — 센터 소개·오시는 길·주차·전체 섹션 요약
+- 트레이너: https://squaregym7979-byte.github.io/dangsan/trainers.html — 트레이너 6인 자격·경력·전문 분야·‘○○쌤’ 호칭·블로그 후기 근거
+- 회원 후기: https://squaregym7979-byte.github.io/dangsan/reviews.html — 자체 회원 후기 아카이브(비식별)·네이버 방문자 리뷰 통계·경향 요약
+- 가격표·프로그램: https://squaregym7979-byte.github.io/dangsan/price.html — 투명 공개 가격표·12월 프로모션·이벤트·GX 시간표·기본 운영 정보
+- 자주 묻는 질문: https://squaregym7979-byte.github.io/dangsan/faq.html — FAQ 19문항 + 5대 핵심 검색 축 FAQ + FAQ 확장
+
 ## 기본 정보 및 사업자 정보
 - 상호(법인명): (주)스퀘어짐 당산점 (대표: 이명근 / 사업자등록번호: 107-85-52543)
 - 공식 홈페이지: https://squaregym7979-byte.github.io/dangsan/
