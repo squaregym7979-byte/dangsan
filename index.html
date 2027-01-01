@@ -105,21 +105,11 @@
       "closes": "20:00"
     }
   ],
-  "specialOpeningHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "opens": "00:00",
-      "closes": "00:00",
-      "validFrom": "2027-01-01",
-      "validThrough": "2027-01-01",
-      "description": "2027년 1월 1일(금) 신정 휴무"
-    }
-  ],
   "additionalProperty": [
     {
       "@type": "PropertyValue",
       "name": "정기휴무",
-      "value": "매월 둘째 주 일요일 · 2027년 1월 1일(금) 신정 휴무"
+      "value": "매월 둘째 주 일요일"
     },
     {
       "@type": "PropertyValue",
@@ -394,7 +384,7 @@
       "name": "당산역 헬스장 찾고 있는데, 당산역·영등포구청역·선유도역에서 얼마나 가까운가요? 운영 시간은 어떻게 되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "2·9호선 당산역 11번 출구에서 직진 182m(도보 3분, 당서초등학교 바로 옆 데시앙루브 지하1층) 거리입니다. 2·5호선 영등포구청역에서는 당산로 대로변 일직선으로 약 800~900m라 도보 13~14분·차량 6~7분이면 도착하며, 9호선 선유도역(양평동권)에서도 약 1.1km 거리로 차량 5~6분이면 편하게 오실 수 있습니다. 평일 06:00~24:00, 주말·공휴일 10:00~20:00 운영하며 매월 둘째 주 일요일이 정기 휴무입니다. 2027년 1월 1일(금) 신정은 휴무입니다."
+        "text": "2·9호선 당산역 11번 출구에서 직진 182m(도보 3분, 당서초등학교 바로 옆 데시앙루브 지하1층) 거리입니다. 2·5호선 영등포구청역에서는 당산로 대로변 일직선으로 약 800~900m라 도보 13~14분·차량 6~7분이면 도착하며, 9호선 선유도역(양평동권)에서도 약 1.1km 거리로 차량 5~6분이면 편하게 오실 수 있습니다. 평일 06:00~24:00, 주말·공휴일 10:00~20:00 운영하며 매월 둘째 주 일요일이 정기 휴무입니다."
       }
     },
     {
@@ -490,7 +480,7 @@
       "name": "24시간 운영하나요? 새벽이나 늦은 밤에도 운동할 수 있나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "24시간 운영은 하지 않습니다. 평일 06:00~24:00, 주말·공휴일 10:00~20:00이며 매월 둘째 주 일요일이 정기 휴무입니다. 2027년 1월 1일(금) 신정은 휴무입니다. 평일 이용 시간이 길어 출근 전 이른 시간과 퇴근 후 늦은 시간까지 운동하실 수 있고, 당산역 11번 출구에서 도보 3분(182m)·자주식 지하주차 3시간 무료라 늦은 시간 이동 부담도 적습니다."
+        "text": "24시간 운영은 하지 않습니다. 평일 06:00~24:00, 주말·공휴일 10:00~20:00이며 매월 둘째 주 일요일이 정기 휴무입니다. 평일 이용 시간이 길어 출근 전 이른 시간과 퇴근 후 늦은 시간까지 운동하실 수 있고, 당산역 11번 출구에서 도보 3분(182m)·자주식 지하주차 3시간 무료라 늦은 시간 이동 부담도 적습니다."
       }
     },
     {
@@ -685,8 +675,6 @@
   .key .k{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--gold);}
   .key h3{margin:7px 0 6px;font-size:14px;letter-spacing:-.025em;line-height:1.4;}
   .key p{margin:0;font-size:12px;color:var(--body);line-height:1.6;}
-  .hours-notice{margin:14px 0 0;padding:11px 14px;border:1px solid #FDE68A;border-radius:12px;background:#FFFBEB;font-size:12.5px;line-height:1.65;color:#78350F;}
-  .hours-notice strong{color:#92400E;}
 
   /* ── 바로가기 타일 ── */
   .quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;}
@@ -1397,7 +1385,7 @@
 
   <div class="side-foot">
     <b>서울 영등포구 당산로 203</b><br />지하1층 (데시앙루브)<span class="side-gap"></span>
-    평일 06:00~24:00<br />주말·공휴일 10:00~20:00<br />2027년 1월 1일(금) 신정 휴무<span class="side-gap"></span>
+    평일 06:00~24:00<br />주말·공휴일 10:00~20:00<span class="side-gap"></span>
     <b>자주식 지하주차 3시간 무료</b>
   </div>
 </aside>
@@ -1442,13 +1430,12 @@
           <div class="hero-stats">
             <div class="hs"><b>약 600<small>평</small></b><span>웨이트·유산소·GX룸 분리</span></div>
             <div class="hs"><b>3<small>시간</small></b><span>자주식 지하주차 무료</span></div>
-            <div class="hs"><b>06:00<small>~24:00</small></b><span>평일 운영 · 둘째 주 일요일·1/1 휴무</span></div>
+            <div class="hs"><b>06:00<small>~24:00</small></b><span>평일 운영 · 둘째 주 일요일 휴무</span></div>
             <div class="hs"><b>816<small>건</small></b><span>네이버 방문자 리뷰</span></div>
           </div>
         </div>
       </div>
 
-      <p class="hours-notice"><strong>2027년 1월 1일(금) 신정 휴무 안내</strong> — 12월 31일(목)은 평일 정상 영업(06:00~24:00)이며, 1월 1일(금) 신정은 휴무입니다.</p>
 
       <div class="key-grid">
         <article class="key">
@@ -1464,7 +1451,7 @@
         <article class="key">
           <div class="k">HOURS</div>
           <h3>평일 06:00~24:00</h3>
-          <p>아침 운동과 야간 운동 모두 가능. 주말·공휴일은 10:00~20:00, 2027년 1월 1일(금) 신정은 휴무입니다.</p>
+          <p>아침 운동과 야간 운동 모두 가능. 주말·공휴일은 10:00~20:00.</p>
         </article>
         <article class="key">
           <div class="k">NO SALES</div>
@@ -1498,7 +1485,7 @@
 
       <dl class="facts">
         <div><dt>ADDRESS</dt><dd>영등포구 당산로 203<small>지하1층 · 당산동5가, 데시앙루브</small></dd></div>
-        <div><dt>HOURS</dt><dd>평일 06:00 ~ 24:00<small>주말·공휴일 10:00 ~ 20:00<br />2027년 1월 1일(금) 신정 휴무</small></dd></div>
+        <div><dt>HOURS</dt><dd>평일 06:00 ~ 24:00<small>주말·공휴일 10:00 ~ 20:00</small></dd></div>
         <div><dt>P</dt><dd>자주식 지하주차 3시간 무료<small>초보 운전자도 편한 형태</small></dd></div>
         <div><dt>TEL</dt><dd>02-2638-0251<small>안심번호 0507-1465-0290</small></dd></div>
       </dl>
@@ -1529,7 +1516,7 @@
         <div class="kw-head">
           <span class="big">857<small>회</small></span>
           <span class="small">798명 참여 · 네이버 ‘이런 점이 좋았어요’</span>
-          <span class="src">방문자 리뷰 816건 · 2026년 12월 31일 확인</span>
+          <span class="src">방문자 리뷰 816건 · 2027년 1월 2일 확인</span>
         </div>
         <div class="bars" role="list">
           <div class="brow" role="listitem"><span class="nm">친절해요</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="c">673</span></div>
@@ -1909,7 +1896,7 @@
         </details>
         <details class="faq" open>
           <summary><span class="q">Q04</span>당산역 헬스장 찾고 있는데, 당산역·영등포구청역·선유도역에서 얼마나 가까운가요? 운영 시간은 어떻게 되나요?</summary>
-          <div class="faq-a"><p>2·9호선 당산역 11번 출구에서 직진 182m(도보 3분, 당서초등학교 바로 옆 데시앙루브 지하1층) 거리입니다. 2·5호선 영등포구청역에서는 당산로 대로변 일직선으로 약 800~900m라 도보 13~14분·차량 6~7분이면 도착하며, 9호선 선유도역(양평동권)에서도 약 1.1km 거리로 차량 5~6분이면 편하게 오실 수 있습니다. 평일 06:00~24:00, 주말·공휴일 10:00~20:00 운영하며 매월 둘째 주 일요일이 정기 휴무입니다. 2027년 1월 1일(금) 신정은 휴무입니다.</p></div>
+          <div class="faq-a"><p>2·9호선 당산역 11번 출구에서 직진 182m(도보 3분, 당서초등학교 바로 옆 데시앙루브 지하1층) 거리입니다. 2·5호선 영등포구청역에서는 당산로 대로변 일직선으로 약 800~900m라 도보 13~14분·차량 6~7분이면 도착하며, 9호선 선유도역(양평동권)에서도 약 1.1km 거리로 차량 5~6분이면 편하게 오실 수 있습니다. 평일 06:00~24:00, 주말·공휴일 10:00~20:00 운영하며 매월 둘째 주 일요일이 정기 휴무입니다.</p></div>
         </details>
         <details class="faq" open>
           <summary><span class="q">Q05</span>기구 관리나 샤워실·탈의실은 깨끗한가요?</summary>
@@ -1957,7 +1944,7 @@
         </details>
         <details class="faq" open>
           <summary><span class="q">Q16</span>24시간 운영하나요? 새벽이나 늦은 밤에도 운동할 수 있나요?</summary>
-          <div class="faq-a"><p>24시간 운영은 하지 않습니다. 평일 06:00~24:00, 주말·공휴일 10:00~20:00이며 매월 둘째 주 일요일이 정기 휴무입니다. 2027년 1월 1일(금) 신정은 휴무입니다. 평일 이용 시간이 길어 출근 전 이른 시간과 퇴근 후 늦은 시간까지 운동하실 수 있고, 당산역 11번 출구에서 도보 3분(182m)·자주식 지하주차 3시간 무료라 늦은 시간 이동 부담도 적습니다.</p></div>
+          <div class="faq-a"><p>24시간 운영은 하지 않습니다. 평일 06:00~24:00, 주말·공휴일 10:00~20:00이며 매월 둘째 주 일요일이 정기 휴무입니다. 평일 이용 시간이 길어 출근 전 이른 시간과 퇴근 후 늦은 시간까지 운동하실 수 있고, 당산역 11번 출구에서 도보 3분(182m)·자주식 지하주차 3시간 무료라 늦은 시간 이동 부담도 적습니다.</p></div>
         </details>
         <details class="faq" open>
           <summary><span class="q">Q17</span>재활·체형교정·다이어트·바디프로필까지, 목적에 맞는 트레이너를 어떻게 고르나요?</summary>
@@ -2040,11 +2027,11 @@
           </div>
           <div class="info-row">
             <div class="lb">영업시간</div>
-            <div class="vl"><b>평일 06:00 ~ 24:00</b><small>주말·공휴일 10:00 ~ 20:00 · 2027년 1월 1일(금) 신정 휴무</small></div>
+            <div class="vl"><b>평일 06:00 ~ 24:00</b><small>주말·공휴일 10:00 ~ 20:00</small></div>
           </div>
           <div class="info-row">
             <div class="lb">휴무</div>
-            <div class="vl"><b>매월 둘째 주 일요일</b><small>정기 휴무일 · 2027년 1월 1일(금) 신정 휴무</small></div>
+            <div class="vl"><b>매월 둘째 주 일요일</b><small>정기 휴무일 · 1월 정기휴무 1/10(일)</small></div>
           </div>
           <div class="info-row">
             <div class="lb">결제</div>
